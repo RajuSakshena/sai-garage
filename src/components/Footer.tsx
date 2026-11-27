@@ -38,14 +38,14 @@ const Footer = () => {
             <h4 className="text-black font-semibold text-sm mb-3">Contact</h4>
             <ul className="space-y-2 text-sm text-gray-600">
               <li>
-                <a href="tel:+917850986841" className="inline-flex items-center gap-2 hover:text-[#E51B12] transition-colors">
+                <a href="tel:+919643473659" className="inline-flex items-center gap-2 hover:text-[#E51B12] transition-colors">
                   <Phone className="h-4 w-4 text-[#E51B12]" />
-                  +91 78509 86841
+                  +91 9643473659
                 </a>
               </li>
               <li>
                 <a
-                  href="https://wa.me/917850986841"
+                  href="https://wa.me/919643473659"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:text-[#E51B12] transition-colors"
