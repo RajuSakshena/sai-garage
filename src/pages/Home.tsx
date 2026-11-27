@@ -63,9 +63,9 @@ const IMAGES = {
   whyChoose: whyChooseImg, // Why Choose Sai Garage section
 };
 
-const PHONE = '+91 7850986841';
-const TEL = 'tel:+917850986841';
-const WHATSAPP = 'https://wa.me/917850986841';
+const PHONE = '+91 9643473659';
+const TEL = 'tel:+919643473659';
+const WHATSAPP = 'https://wa.me/919643473659';
 const ADDRESS_LINES = 'Krishna Park, Krishna Park Extension, Tilak Nagar, New Delhi, Delhi, 110018';
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_LINES)}`;
 
