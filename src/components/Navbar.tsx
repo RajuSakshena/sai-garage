@@ -1,7 +1,8 @@
+
 import { useState } from 'react';
 import { Phone, Menu, X } from 'lucide-react';
 
-// Logo image — replace the file in src/images (update the extension here if it is not .png).
+// Logo image
 import saiGarageLogo from '../images/sai_garage_logo.png';
 
 const navLinks = [
@@ -11,12 +12,31 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
+declare global {
+  interface Window {
+    gtag_report_conversion?: (url: string) => boolean;
+  }
+}
+
+const handleCallClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  e.preventDefault();
+
+  const phoneUrl = 'tel:+917850986841';
+
+  if (typeof window.gtag_report_conversion === 'function') {
+    window.gtag_report_conversion(phoneUrl);
+  } else {
+    window.location.href = phoneUrl;
+  }
+};
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+
         {/* Logo */}
         <a href="#home" className="flex items-center" aria-label="Sai Garage home">
           <img
@@ -39,9 +59,10 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Call Now */}
+        {/* Desktop Call Now */}
         <a
           href="tel:+917850986841"
+          onClick={handleCallClick}
           className="hidden md:inline-flex items-center gap-2 bg-[#E51B12] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-[#c4150d] transition-colors"
         >
           <Phone className="h-4 w-4" />
@@ -71,8 +92,11 @@ const Navbar = () => {
               {l.label}
             </a>
           ))}
+
+          {/* Mobile Call Now */}
           <a
             href="tel:+917850986841"
+            onClick={handleCallClick}
             className="mt-2 inline-flex items-center gap-2 bg-[#E51B12] text-white text-sm font-semibold px-4 py-2 rounded-lg w-full justify-center"
           >
             <Phone className="h-4 w-4" />
