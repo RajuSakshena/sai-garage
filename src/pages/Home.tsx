@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import {
   Phone,
   Bike,
@@ -66,6 +66,22 @@ const IMAGES = {
 const PHONE = '+91 9643473659';
 const TEL = 'tel:+919643473659';
 const WHATSAPP = 'https://wa.me/919643473659';
+
+declare global {
+  interface Window {
+    gtag_report_conversion?: (url: string) => boolean;
+  }
+}
+
+const handleCallClick = (event: MouseEvent<HTMLAnchorElement>) => {
+  event.preventDefault();
+
+  if (typeof window.gtag_report_conversion === 'function') {
+    window.gtag_report_conversion(TEL);
+  } else {
+    window.location.href = TEL;
+  }
+};
 const ADDRESS_LINES = 'Krishna Park, Krishna Park Extension, Tilak Nagar, New Delhi, Delhi, 110018';
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_LINES)}`;
 
@@ -425,7 +441,7 @@ const Home = () => {
   Sai Garage provides professional bike, scooter and car repair services across Delhi NCR, including Delhi, Noida, Gurugram, Ghaziabad, Faridabad and Greater Noida. Book reliable vehicle servicing at your doorstep with transparent pricing and expert care.
 </p>
               <div style={{ animationDelay: '210ms' }} className="sg-hero-up flex flex-wrap gap-3">
-                <a href={TEL} className={BTN_PRIMARY}>
+                <a href={TEL} onClick={handleCallClick} className={BTN_PRIMARY}>
                   <Phone className="h-5 w-5" />
                   Call Now
                 </a>
@@ -534,7 +550,7 @@ const Home = () => {
               intro="Book bike, scooter or car servicing at your home or office. Contact Sai Garage to confirm availability for your specific location."
             />
             <Reveal className="mt-8 flex flex-wrap gap-3">
-              <a href={TEL} className={BTN_PRIMARY}>
+              <a href={TEL} onClick={handleCallClick} className={BTN_PRIMARY}>
                 <Phone className="h-5 w-5" />
                 Call Now
               </a>
@@ -1021,7 +1037,7 @@ const Home = () => {
             </p>
             <p className="mt-8 text-2xl font-extrabold text-white sm:text-3xl">{PHONE}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a href={TEL} className={BTN_PRIMARY}>
+              <a href={TEL} onClick={handleCallClick} className={BTN_PRIMARY}>
                 <Phone className="h-5 w-5" />
                 Call Sai Garage
               </a>
@@ -1099,6 +1115,7 @@ const Home = () => {
       <div className="sg-float-wrap">
         <a
           href={TEL}
+          onClick={handleCallClick}
           aria-label="Call Sai Garage"
           className="sg-float-btn pointer-events-auto flex h-12 w-12 items-center sm:h-14 sm:w-14 justify-center rounded-full bg-blue-600 text-white shadow-lg focus-visible:outline-offset-2"
         >
